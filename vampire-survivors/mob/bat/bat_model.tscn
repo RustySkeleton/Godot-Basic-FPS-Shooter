@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://8nyqofokt0tf"]
+
+[ext_resource type="PackedScene" uid="uid://n68ea43bbedt" path="res://mob/bat/bat_model.glb" id="1_1he7g"]
+[ext_resource type="Script" uid="uid://bdqkr0hm0sl1j" path="res://mob/bat/bat_model.gd" id="2_vgr6s"]
+[ext_resource type="Material" uid="uid://bsq273t58hhs" path="res://mob/bat/bat_material.tres" id="3_shx3p"]
+
+[sub_resource type="Animation" id="Animation_scfiv"]
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D/bat:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.295, 1.295, 1.295), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D/bat:surface_material_override/0:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qf8hm"]
+_data = {
+&"hurt": SubResource("Animation_scfiv")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gwaj3"]
+animation = &"custom/hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xfmpr"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_3et4o"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2s1xg"]
+graph_offset = Vector2(-122.70451, 162.56685)
+nodes/Idle/node = SubResource("AnimationNodeAnimation_xfmpr")
+nodes/Idle/position = Vector2(-128, 112)
+nodes/Hurt/node = SubResource("AnimationNodeAnimation_gwaj3")
+nodes/Hurt/position = Vector2(-128, 320)
+nodes/OneShot/node = SubResource("AnimationNodeOneShot_3et4o")
+nodes/OneShot/position = Vector2(112, 144)
+node_connections = [&"output", 0, &"OneShot", &"OneShot", 0, &"Idle", &"OneShot", 1, &"Hurt"]
+
+[node name="bat_model" unique_id=2111689763 instance=ExtResource("1_1he7g")]
+script = ExtResource("2_vgr6s")
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1070334917) index="0" unique_id=772890518]
+bones/0/position = Vector3(0, 0.014263574, 0)
+bones/1/rotation = Quaternion(0.21405917, -0.018695269, -0.59347975, 0.77563584)
+bones/2/rotation = Quaternion(0.10190791, 0.04679627, 0.41465443, 0.90304303)
+bones/3/rotation = Quaternion(-0.010865936, 0.04569088, 0.33970484, 0.9393588)
+bones/4/rotation = Quaternion(0.21405917, 0.018695269, 0.59347975, 0.77563584)
+bones/5/rotation = Quaternion(0.10190791, -0.04679627, -0.41465443, 0.90304303)
+bones/6/rotation = Quaternion(-0.010865936, -0.04569088, -0.33970484, 0.9393588)
+bones/7/position = Vector3(0.1309921, -0.22739176, -0.087851465)
+bones/7/rotation = Quaternion(0.26196837, 0.08345512, 0.26575127, 0.9240044)
+bones/8/rotation = Quaternion(3.238965e-08, 0.57670754, 0.81695074, 1.9094074e-08)
+bones/10/position = Vector3(-0.1309921, -0.22739176, -0.087851465)
+bones/10/rotation = Quaternion(0.26196837, -0.083455116, -0.26575127, 0.9240044)
+bones/11/rotation = Quaternion(2.6425349e-08, 0.57670754, 0.81695074, 4.8383427e-08)
+
+[node name="bat" parent="Armature/Skeleton3D" index="0" unique_id=1300410114]
+surface_material_override/0 = ExtResource("3_shx3p")
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=701899466]
+libraries/custom = SubResource("AnimationLibrary_qf8hm")
+
+[node name="AnimationTree" type="AnimationTree" parent="." index="2" unique_id=1509648462]
+unique_name_in_owner = true
+deterministic = false
+root_node = NodePath("%AnimationTree/..")
+tree_root = SubResource("AnimationNodeBlendTree_2s1xg")
+anim_player = NodePath("../AnimationPlayer")
+parameters/OneShot/active = false
+parameters/OneShot/internal_active = false
+parameters/OneShot/request = 0

@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://lv1e7umebx4m"]
+
+[ext_resource type="Script" uid="uid://mvkkh78a8kcr" path="res://game.gd" id="1_7jktm"]
+[ext_resource type="PackedScene" uid="uid://lqjdquh724h7" path="res://player/player.tscn" id="1_80nbo"]
+[ext_resource type="Material" uid="uid://wb2qe3csb0a1" path="res://level/platform.tres" id="1_feb5d"]
+[ext_resource type="Material" uid="uid://ckdgy22t10sqk" path="res://level/bridge.tres" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://bvnyt1cm54kgb" path="res://mob/spawner/mob_spawner_3d.tscn" id="3_7jktm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fc0e3"]
+font_size = 60
+outline_size = 9
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7jktm"]
+
+[sub_resource type="Environment" id="Environment_7jktm"]
+background_mode = 1
+background_color = Color(0.16303262, 0.6443498, 0.5445264, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85701025, 0.65546465, 0.6542988, 1)
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.15315157, 0.57249546, 0.84545285, 1)
+fog_density = 0.001
+fog_height = 0.5
+fog_height_density = 0.3
+
+[node name="Game" type="Node3D" unique_id=1457315558]
+script = ExtResource("1_7jktm")
+
+[node name="MobSpawner3D" parent="." unique_id=934169738 instance=ExtResource("3_7jktm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 19.25)
+
+[node name="MobSpawner3D2" parent="." unique_id=903364108 instance=ExtResource("3_7jktm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -0.5, 0.25)
+
+[node name="Label" type="Label" parent="." unique_id=452324130]
+unique_name_in_owner = true
+offset_left = 116.0
+offset_top = 85.0
+offset_right = 358.0
+offset_bottom = 168.0
+text = "Score : 0"
+label_settings = SubResource("LabelSettings_fc0e3")
+
+[node name="KillPlane" type="Area3D" parent="." unique_id=140363573]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KillPlane" unique_id=1129579509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -5, 0)
+shape = SubResource("WorldBoundaryShape3D_7jktm")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1916806477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, -4)
+use_collision = true
+size = Vector3(10, 10, 10)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="." unique_id=1158283517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -5, 24)
+use_collision = true
+size = Vector3(10, 10, 10)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1804064796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -5, 1)
+use_collision = true
+size = Vector3(14, 10, 15)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=825759325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -5, 19)
+use_collision = true
+size = Vector3(12, 10, 15)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="." unique_id=2074749794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 6.25)
+material_override = ExtResource("2_fc0e3")
+use_collision = true
+size = Vector3(5, 1, 10.5)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="." unique_id=2022344461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -0.5, 16)
+use_collision = true
+size = Vector3(5, 1, 2)
+material = ExtResource("2_fc0e3")
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=560300054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, -0.5, 12)
+material_override = ExtResource("2_fc0e3")
+use_collision = true
+size = Vector3(5, 1, 2)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=2087298487]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 14, -0.5, 23)
+use_collision = true
+size = Vector3(5, 1, 2)
+material = ExtResource("2_fc0e3")
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="." unique_id=2142418544]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10, -0.5, 23)
+material_override = ExtResource("2_fc0e3")
+use_collision = true
+size = Vector3(5, 1, 2)
+material = ExtResource("1_feb5d")
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="." unique_id=330947313]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12, -0.5, -2)
+use_collision = true
+size = Vector3(5, 1, 2)
+material = ExtResource("2_fc0e3")
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="." unique_id=974024317]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8, -0.5, -2)
+material_override = ExtResource("2_fc0e3")
+use_collision = true
+size = Vector3(5, 1, 2)
+material = ExtResource("1_feb5d")
+
+[node name="Player" parent="." unique_id=1095218789 instance=ExtResource("1_80nbo")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0.1, -5)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1595866237]
+transform = Transform3D(-1, -6.181724e-08, 6.181724e-08, 0, 0.70710677, 0.7071068, -8.742278e-08, 0.7071068, -0.70710677, 0, 4, 4)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1375432948]
+environment = SubResource("Environment_7jktm")
+
+[connection signal="mob_spawned" from="MobSpawner3D" to="." method="_on_mob_spawner_3d_mob_spawned"]
+[connection signal="mob_spawned" from="MobSpawner3D2" to="." method="_on_mob_spawner_3d_mob_spawned"]
+[connection signal="body_entered" from="KillPlane" to="." method="_on_kill_plane_body_entered"]
